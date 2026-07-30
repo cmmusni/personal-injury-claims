@@ -1,0 +1,60 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { buildTitle, buildCanonical } from '../utils/seo';
+
+// SEO per PDF 5.3: noindex, nofollow
+const title = 'Thanks — We\'ve Got Your Details | Personal Injury Claim';
+const description = 'Your claim check has been submitted. A specialist Scottish solicitor will be in touch about your potential claim.';
+const canonical = buildCanonical('/thank-you/');
+---
+
+<PageLayout {title} {description} {canonical} noindex={true}>
+  <!-- Conversion tracking script (fires only on this page) -->
+  <script is:inline>
+    if (typeof window !== 'undefined' && window.dataLayer) {
+      window.dataLayer.push({ event: 'lead_submitted', event_category: 'form', event_label: 'claim_form' });
+    }
+  </script>
+
+  <section class="section">
+    <div class="container">
+      <div class="max-w-2xl mx-auto text-center">
+        <!-- Success icon -->
+        <div class="w-20 h-20 rounded-full bg-success-500 text-white flex items-center justify-center mx-auto mb-6" aria-hidden="true">
+          <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <!-- Heading per PDF 5.3 -->
+        <h1 class="mb-4">Thanks — We've Got Your Details</h1>
+
+        <p class="text-lg text-secondary-700 mb-6">
+          One of the specialist Scottish solicitors we work with will be in touch about your 
+          potential claim. There's nothing more you need to do right now.
+        </p>
+
+        <!-- Sub-line per PDF 5.3 -->
+        <p class="text-secondary-700 mb-6">
+          <strong>Want to be ready?</strong> Read our guide on{' '}
+          <a href="/guides/what-to-do-after-an-accident/" class="text-primary-600 hover:text-primary-700 underline underline-offset-2 font-medium">
+            what to do after an accident
+          </a>{' '}
+          while you wait.
+        </p>
+
+        <p class="text-sm text-secondary-500 mb-8">
+          We'll only use your details to help with your claim, in line with our{' '}
+          <a href="/legal/privacy-policy/" class="underline hover:text-secondary-700">Privacy Policy</a>.
+        </p>
+
+        <!-- CTA per PDF 5.3: Back to home / Browse guides -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/" class="btn-secondary">Back to Home</a>
+          <a href="/guides/" class="btn-outline">Browse Guides</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageLayout>

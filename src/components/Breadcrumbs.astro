@@ -1,0 +1,40 @@
+---
+export interface Props {
+  items: { label: string; href?: string }[];
+  light?: boolean;
+}
+
+const { items, light = false } = Astro.props;
+const textColor = light ? 'text-primary-200' : 'text-secondary-500';
+const linkColor = light
+  ? 'text-primary-200 hover:text-white'
+  : 'text-secondary-500 hover:text-secondary-800';
+const currentColor = light ? 'text-white' : 'text-secondary-900';
+const separatorColor = light ? 'text-primary-400' : 'text-secondary-400';
+---
+
+<nav aria-label="Breadcrumb">
+  <ol class={`flex items-center flex-wrap gap-1 text-sm ${textColor}`}>
+    <li>
+      <a href="/" class={`no-underline transition-colors ${linkColor}`}>Home</a>
+    </li>
+    {
+      items.map((item, index) => (
+        <>
+          <li aria-hidden="true" class={separatorColor}>/</li>
+          <li>
+            {item.href && index < items.length - 1 ? (
+              <a href={item.href} class={`no-underline transition-colors ${linkColor}`}>
+                {item.label}
+              </a>
+            ) : (
+              <span class={currentColor} aria-current="page">
+                {item.label}
+              </span>
+            )}
+          </li>
+        </>
+      ))
+    }
+  </ol>
+</nav>

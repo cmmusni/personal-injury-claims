@@ -1,0 +1,87 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getImage } from 'astro:assets';
+import { buildTitle, buildCanonical } from '../utils/seo';
+import heroImageSrc from '../assets/images/pages/about-hero.jpg';
+
+const title = buildTitle('About Us — Personal Injury Claim');
+const description =
+  'Personal Injury Claim is an introducer service connecting people injured in Scotland with specialist regulated solicitors. Scotland only.';
+const canonical = buildCanonical('/about/');
+
+const heroImage = await getImage({ src: heroImageSrc, format: 'webp', width: 1200 });
+---
+
+<PageLayout {title} {description} {canonical}>
+  <section class="bg-primary-900 text-white py-12 md:py-16 min-h-[280px] md:min-h-[360px] flex items-center" style={`background-image: linear-gradient(to right, rgba(8, 56, 60, 0.92), rgba(14, 92, 99, 0.85)), url('${heroImage.src}'); background-size: cover; background-position: center;`}>
+    <div class="container">
+      <div class="mb-4">
+        <Breadcrumbs items={[{ label: 'About Us' }]} light />
+      </div>
+      <h1 class="text-white mb-4">About Personal Injury Claim</h1>
+      <p class="text-primary-200 text-lg max-w-2xl">
+        We connect people injured in Scotland with specialist regulated solicitors — at no charge
+        and with no obligation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container max-w-3xl">
+      <div class="prose-content">
+        <h2>Who We Are</h2>
+        <p>
+          Personal Injury Claim is an introducer service. We are not a law firm or
+          solicitor practice. Our role is to receive enquiries from people who have been injured in
+          Scotland and pass those enquiries to our partner firm of specialist regulated Scottish
+          solicitors.
+        </p>
+
+        <h2>Why We Exist</h2>
+        <p>
+          Scotland has its own distinct legal system — separate from England and Wales — with its
+          own courts, legislation, and professional regulation. Finding a solicitor who specialises
+          in Scots law personal injury claims can be difficult.
+        </p>
+        <p>
+          We make it straightforward. Submit a free claim check, and a specialist Scottish
+          solicitor will review your case at no cost and with no obligation.
+        </p>
+
+        <h2>Scotland Only</h2>
+        <p>
+          We only handle claims that arise in Scotland under Scots law. We do not accept enquiries
+          relating to accidents in England, Wales, or Northern Ireland, which are governed by
+          different legislation and legal systems.
+        </p>
+
+        <h2>What We Are Not</h2>
+        <ul>
+          <li>We are not a law firm or solicitor practice</li>
+          <li>We do not provide legal advice</li>
+          <li>We do not handle claims ourselves — we refer them to regulated specialists</li>
+          <li>We do not guarantee any outcome</li>
+        </ul>
+
+        <h2>Our Partner Solicitors</h2>
+        <p>
+          Our partner firm consists of solicitors regulated by the <strong
+            >Law Society of Scotland</strong
+          >. They handle personal injury claims under speculative fee agreements (no win, no fee),
+          with QOCS protection available under the Civil Litigation (Expenses and Group
+          Proceedings) (Scotland) Act 2018.
+        </p>
+
+        <h2>Our Commitment</h2>
+        <p>
+          We are committed to connecting Scottish injury pursuers with genuinely specialist legal
+          representation — without pressure, without cost, and without obligation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</PageLayout>

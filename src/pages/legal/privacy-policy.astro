@@ -1,0 +1,103 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildTitle, buildCanonical } from '../../utils/seo';
+import { SITE_NAME, CONTACT_EMAIL } from '../../utils/constants';
+
+const title = buildTitle('Privacy Policy');
+const description = 'Privacy Policy for Personal Injury Claim — how we collect, use, and protect your personal data.';
+const canonical = buildCanonical('/legal/privacy-policy/');
+---
+
+<PageLayout {title} {description} {canonical}>
+  <section class="bg-primary-900 text-white py-10" style="background-image: linear-gradient(to right, rgba(8, 56, 60, 0.92), rgba(14, 92, 99, 0.85)), url('https://picsum.photos/seed/privacy/1200/600'); background-size: cover; background-position: center;">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Legal', href: '/legal/' }, { label: 'Privacy Policy' }]} light />
+      <h1 class="text-white mt-4">Privacy Policy</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container max-w-3xl">
+      <div class="prose-content">
+        <p class="text-sm text-secondary-500 mb-6">Last updated: July 2026</p>
+
+        <h2>Who We Are</h2>
+        <p>
+          Personal Injury Claim ("<strong>we</strong>", "<strong>us</strong>") is an
+          introducer service. We are not a law firm. Our role is to receive enquiries and refer them
+          to our partner firm of regulated Scottish solicitors.
+        </p>
+        <p>Contact us at: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+
+        <h2>What Data We Collect</h2>
+        <p>When you submit a claim check form, we collect:</p>
+        <ul>
+          <li>Full name, email address, phone number, and postcode</li>
+          <li>Details of your accident, injuries, and claim type</li>
+          <li>How you heard about us (if provided)</li>
+          <li>GDPR consent record</li>
+          <li>Technical data: IP address (for Cloudflare Turnstile security check)</li>
+        </ul>
+
+        <h2>How We Use Your Data</h2>
+        <p>We use your data to:</p>
+        <ul>
+          <li>Pass your enquiry to our partner solicitors for assessment</li>
+          <li>Send you a confirmation email acknowledging receipt of your enquiry</li>
+          <li>Comply with legal obligations</li>
+        </ul>
+
+        <h2>Legal Basis for Processing</h2>
+        <p>
+          We process your data on the basis of your <strong>consent</strong>, given when you check
+          the GDPR consent box on the form. You may withdraw consent at any time by contacting us.
+        </p>
+
+        <h2>Who We Share Your Data With</h2>
+        <p>We share your data with:</p>
+        <ul>
+          <li>
+            <strong>Our partner solicitors</strong> — for the purpose of assessing and progressing
+            your claim
+          </li>
+          <li>
+            <strong>Airtable</strong> — our data management platform (data stored in the USA with
+            EU-US Data Privacy Framework protections)
+          </li>
+          <li>
+            <strong>Brevo</strong> — for sending confirmation emails (France, EU)
+          </li>
+          <li>
+            <strong>Cloudflare</strong> — for website infrastructure and Turnstile spam protection
+          </li>
+        </ul>
+        <p>We do not sell your personal data to third parties.</p>
+
+        <h2>How Long We Keep Your Data</h2>
+        <p>
+          We retain your data for as long as necessary to fulfil the purposes above, or for up to
+          6 years in accordance with legal limitation period considerations.
+        </p>
+
+        <h2>Your Rights</h2>
+        <p>Under UK GDPR, you have the right to:</p>
+        <ul>
+          <li>Access the data we hold about you</li>
+          <li>Correct inaccurate data</li>
+          <li>Request deletion of your data</li>
+          <li>Withdraw consent at any time</li>
+          <li>Complain to the Information Commissioner's Office (ICO)</li>
+        </ul>
+
+        <h2>Cookies</h2>
+        <p>
+          We use cookies for analytics purposes (Google Analytics via Google Tag Manager). These
+          are only loaded with your consent. See our <a href="/cookie-policy/">Cookie Policy</a>.
+        </p>
+
+        <h2>Contact</h2>
+        <p>For data-related requests: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

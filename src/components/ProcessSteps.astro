@@ -1,0 +1,70 @@
+---
+import { Icon } from 'astro-icon/components';
+
+export interface Step {
+  number: number;
+  title: string;
+  description: string;
+  icon?: string;
+}
+
+const defaultSteps: Step[] = [
+  {
+    number: 1,
+    title: 'Tell us what happened',
+    description:
+      'Answer a few quick questions about your accident and your injury. It takes a couple of minutes and there\'s no obligation.',
+    icon: 'lucide:clipboard-list',
+  },
+  {
+    number: 2,
+    title: 'We connect you with Scottish specialists',
+    description:
+      'We pass your details to the regulated Scottish solicitors we work with, who\'ll look at whether you have a claim.',
+    icon: 'lucide:scale',
+  },
+  {
+    number: 3,
+    title: 'They take it forward',
+    description:
+      'If you have a case, they can pursue your compensation under Scots law and keep you updated — while you focus on recovering.',
+    icon: 'lucide:check-square',
+  },
+];
+
+export interface Props {
+  steps?: Step[];
+}
+
+const { steps = defaultSteps } = Astro.props;
+---
+
+<div class="relative">
+  <!-- Connecting line (desktop) -->
+  <div
+    class="hidden lg:block absolute top-12 left-0 right-0 h-0.5 mx-24 z-0"
+    style="background-color: var(--color-tint);"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+    {
+      steps.map((step) => (
+        <div class="flex flex-col items-center text-center gap-4">
+          <div
+            class="w-24 h-24 rounded-full border-4 border-white shadow-md flex flex-col items-center justify-center flex-shrink-0"
+            style="background-color: var(--color-tint);"
+          >
+            {step.icon && <Icon name={step.icon} class="w-7 h-7" style="color: var(--color-primary);" aria-hidden="true" />}
+            <span class="text-xs font-bold uppercase tracking-wide" style="color: var(--color-primary);">Step {step.number}</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-2" style="color: var(--color-primary-dark);">{step.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--color-slate);">{step.description}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>

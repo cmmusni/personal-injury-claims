@@ -1,0 +1,59 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { buildTitle, buildCanonical } from '../../utils/seo';
+import heroImageSrc from '../../assets/images/guides/guides-hero.jpg';
+
+const title = buildTitle('Personal Injury Claims Guides — Scotland');
+const description =
+  'Practical guides on personal injury claims under Scots law — time limits, how claims work, no win no fee, and what to do after an accident in Scotland.';
+const canonical = buildCanonical('/guides/');
+
+const guides = await getCollection('guides');
+const sorted = guides.sort((a, b) => a.data.order - b.data.order);
+
+const heroImage = await getImage({ src: heroImageSrc, format: 'webp', width: 1200 });
+---
+
+<PageLayout {title} {description} {canonical}>
+  <section 
+    class="bg-primary-900 text-white py-16 md:py-24 bg-cover bg-center min-h-[280px] md:min-h-[360px] flex items-center"
+    style={`background-image: linear-gradient(135deg, rgba(8, 56, 60, 0.9) 0%, rgba(14, 92, 99, 0.85) 100%), url('${heroImage.src}');`}
+  >
+    <div class="container">
+      <div class="mb-4">
+        <Breadcrumbs items={[{ label: 'Guides' }]} light />
+      </div>
+      <h1 class="text-white mb-4">Personal Injury Claims Guides</h1>
+      <p class="text-primary-200 text-lg max-w-2xl">
+        Plain-language guides to personal injury claims in Scotland — written for anyone navigating
+        Scots law for the first time.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          sorted.map((guide) => (
+            <GuideCard
+              title={guide.data.title}
+              description={guide.data.metaDescription}
+              href={`/guides/${guide.slug}/`}
+              category={guide.data.category}
+              readingTime={guide.data.readingTime}
+              datePublished={guide.data.datePublished}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</PageLayout>

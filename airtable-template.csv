@@ -1,0 +1,2 @@
+Full Name,Email,Phone,Postcode,Injury Type,Injury Severity,When Happened,Description,Scotland Confirmed,How Heard,GDPR Consent,Submitted At,Source
+Test User,test@example.com,07700000000,EH1 1AA,road-traffic,minor,2026-01-15,,true,search,true,2026-01-01T00:00:00.000Z,CSV Import

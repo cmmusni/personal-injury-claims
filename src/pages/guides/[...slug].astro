@@ -1,0 +1,209 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { buildTitle, buildCanonical } from '../../utils/seo';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../utils/schema';
+import { SITE_URL, CTA_PRIMARY } from '../../utils/constants';
+
+// Import guide hero images
+import noWinNoFeeImg from '../../assets/images/guides/no-win-no-fee-explained-scotland.jpg';
+import claimProcessImg from '../../assets/images/guides/personal-injury-claim-process-scotland.jpg';
+import compensationImg from '../../assets/images/guides/personal-injury-compensation-scotland.jpg';
+import timeLimitsImg from '../../assets/images/guides/personal-injury-time-limits-scotland.jpg';
+import afterAccidentImg from '../../assets/images/guides/what-to-do-after-an-accident.jpg';
+import affectJobImg from '../../assets/images/guides/will-making-a-claim-affect-my-job.jpg';
+
+// Map slugs to imported images
+const heroImages: Record<string, ImageMetadata> = {
+  'no-win-no-fee-explained-scotland': noWinNoFeeImg,
+  'personal-injury-claim-process-scotland': claimProcessImg,
+  'personal-injury-compensation-scotland': compensationImg,
+  'personal-injury-time-limits-scotland': timeLimitsImg,
+  'what-to-do-after-an-accident': afterAccidentImg,
+  'will-making-a-claim-affect-my-job': affectJobImg,
+};
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+// Get optimized hero image for this guide
+const heroImageSrc = heroImages[entry.slug];
+const optimizedHeroImage = heroImageSrc 
+  ? await getImage({ src: heroImageSrc, format: 'webp', width: 1200 })
+  : null;
+
+const title = buildTitle(entry.data.metaTitle || entry.data.title);
+const description = entry.data.metaDescription;
+const canonical = buildCanonical(`/guides/${entry.slug}/`);
+
+const schemas = [
+  articleSchema({
+    title: entry.data.title,
+    description: entry.data.metaDescription,
+    url: canonical,
+    datePublished: entry.data.lastUpdated,
+    dateModified: entry.data.lastUpdated,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', url: SITE_URL + '/' },
+    { name: 'Guides', url: SITE_URL + '/guides/' },
+    { name: entry.data.title, url: canonical },
+  ]),
+];
+
+// Add FAQ schema if FAQs exist
+if (entry.data.faqs && entry.data.faqs.length > 0) {
+  schemas.push(
+    faqSchema(
+      entry.data.faqs.map((faq: { q: string; a: string }) => ({
+        question: faq.q,
+        answer: faq.a,
+      }))
+    )
+  );
+}
+
+// Get related content
+const allGuides = await getCollection('guides');
+const allClaimTypes = await getCollection('claim-types');
+
+const relatedGuides = entry.data.relatedGuides
+  ? allGuides.filter((g) => entry.data.relatedGuides?.includes(g.slug))
+  : [];
+
+const relatedClaimTypes = entry.data.relatedClaimTypes
+  ? allClaimTypes.filter((c) => entry.data.relatedClaimTypes?.includes(c.slug))
+  : [];
+---
+
+<ContentLayout
+  {title}
+  {description}
+  {canonical}
+  schema={schemas}
+  ogType="article"
+  heroTitle={entry.data.h1}
+  heroSubtitle={entry.data.standfirst}
+  heroImage={optimizedHeroImage?.src}
+  heroCta={true}
+  breadcrumbs={[
+    { label: 'Guides', href: '/guides/' },
+    { label: entry.data.title },
+  ]}
+>
+  {/* Reading time and date */}
+  <p class="text-sm text-secondary-500 mb-6 flex items-center gap-2">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    {entry.data.readingTime || '5 min read'}
+    {entry.data.lastUpdated && ` · Updated ${new Date(entry.data.lastUpdated).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}`}
+  </p>
+
+  <Content />
+
+  {/* Key takeaways - per PDF 5.6, after content sections */}
+  {
+    entry.data.keyTakeaways && entry.data.keyTakeaways.length > 0 && (
+      <div class="bg-primary-50 border border-primary-200 rounded-xl p-5 mt-8">
+        <h2 class="text-base font-semibold text-primary-900 mb-3">Key takeaways</h2>
+        <ul class="space-y-2">
+          {entry.data.keyTakeaways.map((point: string) => (
+            <li class="flex items-start gap-2 text-sm text-secondary-700">
+              <span class="text-primary-600 font-bold mt-0.5 flex-shrink-0">✓</span>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {/* FAQs */}
+  {
+    entry.data.faqs && entry.data.faqs.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-secondary-200">
+        <h2 class="text-xl font-semibold mb-4">Frequently asked questions</h2>
+        <FAQAccordion
+          faqs={entry.data.faqs.map((faq: { q: string; a: string }) => ({
+            question: faq.q,
+            answer: faq.a,
+          }))}
+        />
+      </section>
+    )
+  }
+
+  {/* Disclaimer */}
+  {
+    entry.data.disclaimer && (
+      <aside class="mt-8 p-4 bg-secondary-50 border border-secondary-200 rounded-lg text-sm text-secondary-600 italic">
+        {entry.data.disclaimer}
+      </aside>
+    )
+  }
+
+  {/* Related content */}
+  {
+    (relatedGuides.length > 0 || relatedClaimTypes.length > 0) && (
+      <section class="mt-10 pt-8 border-t border-secondary-200">
+        <h2 class="text-xl font-semibold mb-4">Related</h2>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {relatedGuides.length > 0 && (
+            <div>
+              <h3 class="text-sm font-medium text-secondary-500 mb-2">More guides</h3>
+              <ul class="space-y-1">
+                {relatedGuides.map((guide) => (
+                  <li>
+                    <a
+                      href={`/guides/${guide.slug}/`}
+                      class="text-primary-700 hover:text-primary-900 hover:underline"
+                    >
+                      {guide.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {relatedClaimTypes.length > 0 && (
+            <div>
+              <h3 class="text-sm font-medium text-secondary-500 mb-2">Related claim types</h3>
+              <ul class="space-y-1">
+                {relatedClaimTypes.map((claim) => (
+                  <li>
+                    <a
+                      href={`/claim-types/${claim.slug}/`}
+                      class="text-primary-700 hover:text-primary-900 hover:underline"
+                    >
+                      {claim.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {/* CTA */}
+  <div class="mt-10 pt-8 border-t border-secondary-200">
+    <h2 class="text-lg font-semibold mb-4">Start your free claim check</h2>
+    <p class="text-secondary-700 mb-4">
+      Ready to find out if you have a viable claim? Our free check is no obligation and no charge.
+    </p>
+    <a href="/start-your-claim/" class="btn-primary">{CTA_PRIMARY}</a>
+  </div>
+</ContentLayout>

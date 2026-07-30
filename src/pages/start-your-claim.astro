@@ -1,0 +1,106 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ClaimForm from '../components/islands/ClaimForm';
+import { getImage } from 'astro:assets';
+import { buildTitle, buildCanonical } from '../utils/seo';
+import { SITE_URL } from '../utils/constants';
+import heroImageSrc from '../assets/images/pages/start-your-claim-hero.jpg';
+
+// SEO per PDF 5.3: noindex, nofollow; no schema
+const title = 'Start Your Personal Injury Claim | Scotland';
+const description =
+  'Tell us about your accident and we\'ll connect you with specialist Scottish solicitors. Free claim check, no obligation. Scotland only.';
+const canonical = buildCanonical('/start-your-claim/');
+
+const turnstileSiteKey = import.meta.env.TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+const heroImage = await getImage({ src: heroImageSrc, format: 'webp', width: 1200 });
+---
+
+<PageLayout {title} {description} {canonical} noindex={true}>
+  <!-- Inject Turnstile site key for the island -->
+  <script is:inline define:vars={{ turnstileSiteKey }}>
+    window.__turnstileSiteKey = turnstileSiteKey;
+  </script>
+
+  <!-- Hero per PDF 5.3 -->
+  <section class="bg-primary-900 text-white py-10 md:py-14 min-h-[280px] md:min-h-[360px] flex items-center" style={`background-image: linear-gradient(to right, rgba(8, 56, 60, 0.92), rgba(14, 92, 99, 0.85)), url('${heroImage.src}'); background-size: cover; background-position: center;`}>
+    <div class="container">
+      <h1 class="text-white mb-3">Start Your Claim</h1>
+      <p class="text-primary-200 text-lg max-w-2xl">
+        Tell us a little about what happened and we'll connect you with specialist Scottish 
+        solicitors who can look at your claim. It takes a couple of minutes. Checking is free, 
+        with no obligation.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-8 lg:py-10">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-start">
+        <!-- Form column -->
+        <div class="lg:col-span-2">
+          <ClaimForm client:load />
+        </div>
+
+        <!-- Reassurance rail per PDF 5.3 -->
+        <aside class="lg:col-span-1">
+          <div class="sticky top-24 space-y-6">
+            <div class="card">
+              <div class="space-y-5">
+                <div class="flex items-start gap-3">
+                  <span class="text-primary-600 text-xl flex-shrink-0" aria-hidden="true">✓</span>
+                  <div>
+                    <strong class="text-secondary-900">No obligation</strong>
+                    <p class="text-sm text-secondary-600 mt-1">
+                      Checking is free and you're never committed to going ahead.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-primary-600 text-xl flex-shrink-0" aria-hidden="true">🔒</span>
+                  <div>
+                    <strong class="text-secondary-900">Your details are safe</strong>
+                    <p class="text-sm text-secondary-600 mt-1">
+                      We handle them in line with our Privacy Policy and only use them to help with your claim.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-primary-600 text-xl flex-shrink-0" aria-hidden="true">⚖️</span>
+                  <div>
+                    <strong class="text-secondary-900">Real specialists</strong>
+                    <p class="text-sm text-secondary-600 mt-1">
+                      You'll be connected with regulated Scottish solicitors, not a call centre.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="text-base font-semibold text-secondary-900 mb-3">Scotland Only</h2>
+              <p class="text-sm text-secondary-600 mb-3">
+                This service covers personal injury claims in Scotland under Scots law only. The
+                time limit is <strong>3 years</strong> from the date of your accident.
+              </p>
+              <p class="text-sm text-secondary-600">
+                Solicitors are regulated by the <strong>Law Society of Scotland</strong>.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2 class="text-base font-semibold text-secondary-900 mb-3">Your Privacy</h2>
+              <p class="text-sm text-secondary-600">
+                Your details are used only to assess and progress your claim. We never sell your
+                data. See our{' '}
+                <a href="/privacy-policy/" class="text-primary-600 hover:text-primary-700"
+                  >Privacy Policy</a
+                >.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</PageLayout>

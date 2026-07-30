@@ -1,0 +1,216 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getImage } from 'astro:assets';
+import { buildTitle, buildCanonical } from '../utils/seo';
+import { howToSchema, breadcrumbSchema } from '../utils/schema';
+import { SITE_URL } from '../utils/constants';
+import heroImageSrc from '../assets/images/pages/how-it-works-hero.jpg';
+
+// SEO per PDF 5.2: Title ≤60, Meta ≤155
+const title = 'How Personal Injury Claims Work in Scotland';
+const description =
+  'See how making a personal injury claim works in Scotland — three simple steps, no obligation, and how we connect you with specialist Scottish solicitors.';
+const canonical = buildCanonical('/how-it-works/');
+
+// FAQs per PDF 5.2 - reuse cost, time limits, partly-at-fault from home
+const faqs = [
+  {
+    question: 'Will it cost me anything to check?',
+    answer:
+      'No — checking whether you can claim is free, and there\'s no obligation to go ahead.',
+  },
+  {
+    question: 'How long do I have to claim in Scotland?',
+    answer:
+      'Generally three years from the date of the accident, or from when you became aware of your injury, though it\'s best not to wait. Under the Prescription and Limitation (Scotland) Act 1973, different rules apply to children and those lacking capacity.',
+  },
+  {
+    question: 'What if the accident was partly my fault?',
+    answer:
+      'You may still be able to claim a reduced amount, so it\'s worth checking. This is called contributory negligence under Scots law.',
+  },
+  {
+    question: 'How long does a personal injury claim take?',
+    answer:
+      'The timescale depends on the complexity of your case, how quickly liability is established, and how long your recovery takes. Straightforward claims may resolve in a number of months; more complex claims can take longer. Your solicitor will keep you informed throughout.',
+  },
+];
+
+// Schema per PDF 5.2: HowTo + BreadcrumbList
+const schemas = [
+  howToSchema({
+    name: 'How to Make a Personal Injury Claim in Scotland',
+    description: 'Step-by-step guide to the personal injury claims process in Scotland.',
+    steps: [
+      {
+        name: 'Tell us what happened',
+        text: 'Answer a few quick questions about your accident and your injury — what happened, when, and how it has affected you. It takes a couple of minutes, it\'s free, and there\'s no obligation.',
+      },
+      {
+        name: 'We connect you with the right Scottish solicitors',
+        text: 'We pass your details to the regulated Scottish solicitors we work with, who\'ll review whether you have a claim and what it could include under Scots law.',
+      },
+      {
+        name: 'They take it forward',
+        text: 'If you have a case and choose to go ahead, the solicitors can pursue your compensation, deal with the other side, and keep you updated — while you focus on recovering.',
+      },
+    ],
+  }),
+  breadcrumbSchema([
+    { name: 'Home', url: SITE_URL + '/' },
+    { name: 'How It Works', url: canonical },
+  ]),
+];
+
+const heroImage = await getImage({ src: heroImageSrc, format: 'webp', width: 1200 });
+---
+
+<PageLayout {title} {description} {canonical} schema={schemas}>
+  <!-- Hero per PDF 5.2 -->
+  <section 
+    class="bg-primary-900 text-white py-12 md:py-16 relative bg-cover bg-center min-h-[280px] md:min-h-[360px] flex items-center"
+    style={`background-image: linear-gradient(135deg, rgba(8, 56, 60, 0.9) 0%, rgba(14, 92, 99, 0.85) 100%), url('${heroImage.src}');`}
+  >
+    <div class="container">
+      <div class="mb-4">
+        <Breadcrumbs items={[{ label: 'How It Works' }]} light />
+      </div>
+      <h1 class="text-white mb-4">How It Works</h1>
+      <p class="text-primary-200 text-lg max-w-2xl">
+        Making a personal injury claim in Scotland is simpler than most people expect. Here's 
+        exactly what happens, from the moment you get in touch to getting your life back on track.
+      </p>
+      <div class="mt-6">
+        <a href="/start-your-claim/" class="btn-primary">Start Your Claim</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The three steps (expanded) per PDF 5.2 -->
+  <section class="section">
+    <div class="container">
+      <div class="max-w-3xl mx-auto">
+        <div class="space-y-10">
+          <div class="flex gap-6 items-start">
+            <div class="w-14 h-14 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-xl flex-shrink-0">
+              1
+            </div>
+            <div>
+              <h2 class="text-xl font-semibold mb-3">Tell us what happened</h2>
+              <p class="text-secondary-700">
+                Answer a few quick questions about your accident and your injury — what happened, 
+                when, and how it has affected you. It takes a couple of minutes, it's free, and 
+                there's no obligation. You don't need any paperwork to start.
+              </p>
+            </div>
+          </div>
+          
+          <div class="flex gap-6 items-start">
+            <div class="w-14 h-14 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-xl flex-shrink-0">
+              2
+            </div>
+            <div>
+              <h2 class="text-xl font-semibold mb-3">We connect you with the right Scottish solicitors</h2>
+              <p class="text-secondary-700">
+                We're an introducer: we pass your details to the regulated Scottish solicitors we 
+                work with, who'll review whether you have a claim and what it could include under 
+                Scots law. You'll deal with regulated professionals, not a call centre.
+              </p>
+            </div>
+          </div>
+          
+          <div class="flex gap-6 items-start">
+            <div class="w-14 h-14 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-xl flex-shrink-0">
+              3
+            </div>
+            <div>
+              <h2 class="text-xl font-semibold mb-3">They take it forward</h2>
+              <p class="text-secondary-700">
+                If you have a case and choose to go ahead, the solicitors can pursue your 
+                compensation, deal with the other side, and keep you updated — while you focus 
+                on recovering.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What you'll need / What happens / Who you'll deal with / Cost — per PDF 5.2 -->
+  <section class="section bg-secondary-50">
+    <div class="container">
+      <div class="max-w-3xl mx-auto space-y-12">
+        
+        <!-- What you'll need to get started -->
+        <div>
+          <h2 class="text-xl font-semibold mb-4">What you'll need to get started</h2>
+          <p class="text-secondary-700">
+            Nothing formal. Just the basics of what happened and how to reach you. If you have 
+            them to hand, details of where and how the accident happened, any witnesses, and any 
+            medical treatment you've had can help later — but don't worry if you don't.
+          </p>
+        </div>
+
+        <!-- What happens after you submit -->
+        <div>
+          <h2 class="text-xl font-semibold mb-4">What happens after you submit</h2>
+          <p class="text-secondary-700">
+            A specialist Scottish solicitor will review your details and get in touch about 
+            whether you can claim and what your options are. There's no obligation to proceed, 
+            and you decide whether to go ahead.
+          </p>
+        </div>
+
+        <!-- Who you'll be dealing with -->
+        <div>
+          <h2 class="text-xl font-semibold mb-4">Who you'll be dealing with</h2>
+          <p class="text-secondary-700 mb-4">
+            We help you start your claim and connect you with regulated Scottish solicitors. 
+            We are not a law firm and don't provide legal advice ourselves.
+          </p>
+          <p class="text-sm text-secondary-500">
+            <!-- [PLACEHOLDER: entity/regulatory disclosure to be confirmed] -->
+            Our partner solicitors are regulated by the Law Society of Scotland.
+          </p>
+        </div>
+
+        <!-- Is there any cost? -->
+        <div>
+          <h2 class="text-xl font-semibold mb-4">Is there any cost?</h2>
+          <p class="text-secondary-700 mb-4">
+            Checking whether you can claim is completely free, with no obligation. If you go 
+            ahead, claims are typically handled on a no win, no fee basis — a speculative fee 
+            agreement — so you're not taking on the financial risk.*
+          </p>
+          <p class="text-sm text-secondary-500">
+            *Subject to the terms of your agreement with your solicitor. QOCS protection under 
+            the Civil Litigation (Expenses and Group Proceedings) (Scotland) Act 2018 applies 
+            in most cases.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ section per PDF 5.2 -->
+  <section class="section">
+    <div class="container max-w-3xl">
+      <h2 class="text-center mb-8">Frequently Asked Questions</h2>
+      <FAQAccordion faqs={faqs} />
+    </div>
+  </section>
+
+  <!-- Final CTA per PDF 5.2 -->
+  <CTABanner 
+    title="Ready to find out where you stand?"
+    text="It takes a couple of minutes, it's free, and there's no obligation."
+    ctaText="Check if you can claim"
+    ctaHref="/start-your-claim/"
+  />
+</PageLayout>

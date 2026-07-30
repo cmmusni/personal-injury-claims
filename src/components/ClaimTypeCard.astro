@@ -1,0 +1,42 @@
+---
+import { Icon } from 'astro-icon/components';
+
+export interface Props {
+  title: string;
+  description: string;
+  href: string;
+  icon?: string;
+}
+
+const { title, description, href, icon } = Astro.props;
+---
+
+<a
+  href={href}
+  class="card flex flex-col gap-4 group transition-all no-underline hover:shadow-card-hover"
+>
+  {
+    icon && (
+      <div
+        class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors"
+        style="background-color: var(--color-tint); color: var(--color-primary);"
+      >
+        <Icon name={icon} class="w-6 h-6" aria-hidden="true" />
+      </div>
+    )
+  }
+  <div>
+    <h3
+      class="text-lg font-semibold mb-2 transition-colors"
+      style="color: var(--color-primary-dark);"
+    >
+      {title}
+    </h3>
+    <p class="text-sm leading-relaxed" style="color: var(--color-slate);">{description}</p>
+  </div>
+  <div class="mt-auto">
+    <span class="text-sm font-medium" style="color: var(--color-primary);">
+      Learn more &rarr;
+    </span>
+  </div>
+</a>

@@ -1,0 +1,32 @@
+---
+export interface Props {
+  faqs: { question: string; answer: string }[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<div class="space-y-3">
+  {
+    faqs.map((faq, index) => (
+      <details class="group border border-secondary-200 rounded-xl overflow-hidden" id={`faq-${index}`}>
+        <summary class="flex items-center justify-between px-6 py-4 cursor-pointer list-none hover:bg-secondary-50 transition-colors min-h-[56px]">
+          <span class="font-medium text-secondary-900 pr-4">{faq.question}</span>
+          <!-- Plus/minus icon -->
+          <svg
+            class="w-5 h-5 text-primary-600 flex-shrink-0 transition-transform group-open:rotate-45"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+        </summary>
+        <div class="px-6 pb-5 pt-2 text-secondary-700 leading-relaxed text-sm border-t border-secondary-100">
+          {faq.answer}
+        </div>
+      </details>
+    ))
+  }
+</div>

@@ -1,0 +1,58 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import CTABanner from '../components/CTABanner.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { buildTitle, buildCanonical } from '../utils/seo';
+import { faqSchema } from '../utils/schema';
+
+const title = buildTitle('Personal Injury FAQs — Scots Law');
+const description =
+  'Frequently asked questions about personal injury claims in Scotland — time limits, no win no fee, Scots law courts, and how to start your claim.';
+const canonical = buildCanonical('/faqs/');
+
+const faqCollection = await getCollection('faqs');
+const allFaqs = faqCollection.flatMap((c) => c.data.items);
+
+const schema = faqSchema(allFaqs);
+---
+
+<PageLayout {title} {description} {canonical} {schema}>
+  <section class="bg-primary-900 text-white py-12 md:py-16" style="background-image: linear-gradient(to right, rgba(8, 56, 60, 0.92), rgba(14, 92, 99, 0.85)), url('https://picsum.photos/seed/faqs/1200/600'); background-size: cover; background-position: center;">
+    <div class="container">
+      <div class="mb-4">
+        <Breadcrumbs items={[{ label: 'FAQs' }]} light />
+      </div>
+      <h1 class="text-white mb-4">Frequently Asked Questions</h1>
+      <p class="text-primary-200 text-lg max-w-2xl">
+        Answers to common questions about personal injury claims in Scotland.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2">
+          <FAQAccordion faqs={allFaqs} />
+        </div>
+        <aside class="lg:col-span-1">
+          <div class="sticky top-24 card bg-primary-50 border-primary-200">
+            <h2 class="text-base font-semibold text-primary-900 mb-3">Start Your Claim Check</h2>
+            <p class="text-sm text-secondary-700 mb-4">
+              Still have questions? The best way to find out if you have a viable claim is to use
+              our free claim check.
+            </p>
+            <a href="/start-your-claim/" class="btn-primary w-full text-center">
+              Free Claim Check
+            </a>
+            <p class="text-xs text-secondary-500 mt-3 text-center">No obligation. Scotland only.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</PageLayout>

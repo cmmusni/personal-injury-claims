@@ -1,0 +1,176 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { buildTitle, buildCanonical } from '../../utils/seo';
+import { serviceSchema, breadcrumbSchema, faqSchema } from '../../utils/schema';
+import { SITE_URL, SITE_NAME, CTA_PRIMARY } from '../../utils/constants';
+
+// Import location hero images
+import glasgowImg from '../../assets/images/locations/glasgow.jpg';
+import edinburghImg from '../../assets/images/locations/edinburgh.jpg';
+import aberdeenImg from '../../assets/images/locations/aberdeen.jpg';
+import dundeeImg from '../../assets/images/locations/dundee.jpg';
+import invernessImg from '../../assets/images/locations/inverness.jpg';
+import paisleyImg from '../../assets/images/locations/paisley.jpg';
+import perthImg from '../../assets/images/locations/perth.jpg';
+import stirlingImg from '../../assets/images/locations/stirling.jpg';
+
+// Map slugs to imported images
+const heroImages: Record<string, ImageMetadata> = {
+  'personal-injury-claims-glasgow': glasgowImg,
+  'personal-injury-claims-edinburgh': edinburghImg,
+  'personal-injury-claims-aberdeen': aberdeenImg,
+  'personal-injury-claims-dundee': dundeeImg,
+  'personal-injury-claims-inverness': invernessImg,
+  'personal-injury-claims-paisley': paisleyImg,
+  'personal-injury-claims-perth': perthImg,
+  'personal-injury-claims-stirling': stirlingImg,
+};
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations');
+  return locations.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+// Get optimized hero image for this location
+const heroImageSrc = heroImages[entry.slug];
+const optimizedHeroImage = heroImageSrc 
+  ? await getImage({ src: heroImageSrc, format: 'webp', width: 1200 })
+  : null;
+
+const title = buildTitle(entry.data.metaTitle || `Personal Injury Claims ${entry.data.cityName}`);
+const description = entry.data.metaDescription;
+const canonical = buildCanonical(`/locations/${entry.slug}/`);
+
+// Use Service schema (not LocalBusiness) — we have no physical office
+const schemas = [
+  serviceSchema({
+    name: `${SITE_NAME} — ${entry.data.cityName}`,
+    description: entry.data.metaDescription,
+    url: canonical,
+    serviceType: 'Personal Injury Claims',
+    areaServed: entry.data.region || entry.data.cityName,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', url: SITE_URL + '/' },
+    { name: 'Locations', url: SITE_URL + '/locations/' },
+    { name: entry.data.cityName, url: canonical },
+  ]),
+];
+
+// Add FAQ schema if FAQs exist
+if (entry.data.faqs && entry.data.faqs.length > 0) {
+  schemas.push(
+    faqSchema(
+      entry.data.faqs.map((faq: { q: string; a: string }) => ({
+        question: faq.q,
+        answer: faq.a,
+      }))
+    )
+  );
+}
+
+// Get related content
+const allLocations = await getCollection('locations');
+const allClaimTypes = await getCollection('claim-types');
+
+const nearbyLocations = entry.data.nearbyLocations
+  ? allLocations.filter((l) => entry.data.nearbyLocations?.includes(l.slug))
+  : [];
+
+const relatedClaimTypes = entry.data.relatedClaimTypes
+  ? allClaimTypes.filter((c) => entry.data.relatedClaimTypes?.includes(c.slug))
+  : [];
+---
+
+<ContentLayout
+  {title}
+  {description}
+  {canonical}
+  schema={schemas}
+  heroTitle={entry.data.h1}
+  heroSubtitle={entry.data.heroSubhead}
+  heroImage={optimizedHeroImage?.src}
+  breadcrumbs={[
+    { label: 'Locations', href: '/locations/' },
+    { label: entry.data.cityName },
+  ]}
+>
+  <Content />
+
+  {/* FAQs */}
+  {
+    entry.data.faqs && entry.data.faqs.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-secondary-200">
+        <h2 class="text-xl font-semibold mb-4">Frequently asked questions</h2>
+        <FAQAccordion
+          faqs={entry.data.faqs.map((faq: { q: string; a: string }) => ({
+            question: faq.q,
+            answer: faq.a,
+          }))}
+        />
+      </section>
+    )
+  }
+
+  {/* Related content */}
+  {
+    (nearbyLocations.length > 0 || relatedClaimTypes.length > 0) && (
+      <section class="mt-10 pt-8 border-t border-secondary-200">
+        <div class="grid gap-6 sm:grid-cols-2">
+          {nearbyLocations.length > 0 && (
+            <div>
+              <h3 class="text-sm font-medium text-secondary-500 mb-2">Nearby locations</h3>
+              <ul class="space-y-1">
+                {nearbyLocations.map((loc) => (
+                  <li>
+                    <a
+                      href={`/locations/${loc.slug}/`}
+                      class="text-primary-700 hover:text-primary-900 hover:underline"
+                    >
+                      {loc.data.cityName}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {relatedClaimTypes.length > 0 && (
+            <div>
+              <h3 class="text-sm font-medium text-secondary-500 mb-2">Common claim types</h3>
+              <ul class="space-y-1">
+                {relatedClaimTypes.map((claim) => (
+                  <li>
+                    <a
+                      href={`/claim-types/${claim.slug}/`}
+                      class="text-primary-700 hover:text-primary-900 hover:underline"
+                    >
+                      {claim.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {/* CTA */}
+  <div class="mt-10 pt-8 border-t border-secondary-200">
+    <h2 class="text-lg font-semibold mb-4">Check your claim — free, no obligation</h2>
+    <p class="text-secondary-700 mb-4">
+      Use our free claim check and a specialist Scottish solicitor will review your circumstances.
+    </p>
+    <a href="/start-your-claim/" class="btn-primary">{CTA_PRIMARY}</a>
+  </div>
+</ContentLayout>

@@ -1,0 +1,58 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ClaimTypeCard from '../../components/ClaimTypeCard.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { buildTitle, buildCanonical } from '../../utils/seo';
+import { CTA_PRIMARY } from '../../utils/constants';
+import heroImageSrc from '../../assets/images/claim-types/claim-types-hero.jpg';
+
+const title = buildTitle('Types of Personal Injury Claim in Scotland');
+const description =
+  'All types of personal injury claim handled in Scotland — road traffic accidents, workplace accidents, slips and falls, clinical negligence, industrial disease, and more.';
+const canonical = buildCanonical('/claim-types/');
+
+const claims = await getCollection('claim-types');
+const sorted = claims.sort((a, b) => a.data.order - b.data.order);
+
+const heroImage = await getImage({ src: heroImageSrc, format: 'webp', width: 1200 });
+---
+
+<PageLayout {title} {description} {canonical}>
+  <section 
+    class="bg-primary-900 text-white py-16 md:py-24 bg-cover bg-center min-h-[280px] md:min-h-[360px] flex items-center"
+    style={`background-image: linear-gradient(135deg, rgba(8, 56, 60, 0.9) 0%, rgba(14, 92, 99, 0.85) 100%), url('${heroImage.src}');`}
+  >
+    <div class="container">
+      <div class="mb-4">
+        <Breadcrumbs items={[{ label: 'Claim Types' }]} light />
+      </div>
+      <h1 class="text-white mb-4">Types of Personal Injury Claim</h1>
+      <p class="text-primary-200 text-lg max-w-2xl">
+        Our partner solicitors handle all types of personal injury claim in Scotland, under Scots
+        law.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          sorted.map((claim) => (
+            <ClaimTypeCard
+              title={claim.data.title}
+              description={claim.data.metaDescription}
+              href={`/claim-types/${claim.slug}/`}
+              icon={claim.data.icon}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</PageLayout>

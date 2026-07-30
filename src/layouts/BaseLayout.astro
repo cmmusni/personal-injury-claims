@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import SEOHead from '../components/SEOHead.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import SkipLink from '../components/SkipLink.astro';
+import { organizationSchema } from '../utils/schema';
+import { SITE_NAME, SITE_URL } from '../utils/constants';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  schema?: object | object[];
+}
+
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  ogImage,
+  ogType = 'website',
+  schema,
+} = Astro.props;
+
+const canonicalUrl = canonical || `${SITE_URL}${Astro.url.pathname}`;
+const gtmId = import.meta.env.GTM_ID || '';
+
+const schemas = [
+  organizationSchema(),
+  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+];
+---
+
+<!doctype html>
+<html lang="en-GB" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <SEOHead
+      title={title}
+      description={description}
+      canonical={canonicalUrl}
+      noindex={noindex}
+      ogImage={ogImage}
+      ogType={ogType}
+      siteName={SITE_NAME}
+      siteUrl={SITE_URL}
+    />
+
+    {schemas.map((s) => <SchemaMarkup schema={s} />)}
+
+    <!-- Preconnect for font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- GTM (consent-gated — loads only after user accepts) -->
+    {gtmId && (
+      <script is:inline define:vars={{ gtmId }}>
+        window.dataLayer = window.dataLayer || [];
+        // GTM loads only after cookie consent — see CookieConsent island
+        window.__gtmId = gtmId;
+      </script>
+    )}
+  </head>
+
+  <body>
+    <!-- GTM noscript fallback (consent-gated) -->
+    {gtmId && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+          title="Google Tag Manager"
+        ></iframe>
+      </noscript>
+    )}
+
+    <SkipLink />
+
+    <slot />
+  </body>
+</html>

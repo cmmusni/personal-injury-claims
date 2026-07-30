@@ -1,0 +1,370 @@
+/* Font imports — must precede @tailwind directives */
+/* Fraunces (display/headings) + Inter (body/UI) per Brand Pack */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Skip to content link */
+.skip-link {
+  @apply absolute -top-12 left-4 z-50 bg-primary-700 text-white px-4 py-2 rounded-b-md font-semibold;
+  @apply focus:top-0 transition-all;
+}
+
+/* Custom base styles */
+@layer base {
+  :root {
+    /* Brand Pack design tokens */
+    --color-primary: #0E5C63;       /* Brand Teal */
+    --color-primary-dark: #08383C;  /* Deep Teal */
+    --color-ink: #102A2C;           /* Body text */
+    --color-slate: #4A5C5C;         /* Muted text */
+    --color-accent: #E9A23B;        /* Warm Amber */
+    --color-tint: #EAF3F2;          /* Section bg */
+    --color-border: #DCE5E4;        /* Hairlines */
+    --color-surface: #FFFFFF;
+
+    /* Typography */
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    /* Radius / focus */
+    --radius: 10px;
+    --radius-btn: 7px;
+    --focus-ring: 0 0 0 3px rgba(14, 92, 99, 0.45);
+
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  html {
+    @apply text-secondary-900 antialiased;
+    font-size: 17px; /* Body size 17-18px per Brand Pack */
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    @apply bg-white font-sans leading-relaxed;
+    color: var(--color-ink);
+    overflow-x: hidden;
+    max-width: 100vw;
+    position: relative;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading leading-tight;
+    color: var(--color-primary-dark);
+  }
+
+  h1 {
+    @apply text-h1 font-semibold;
+  }
+
+  h2 {
+    @apply text-h2 font-semibold;
+  }
+
+  h3 {
+    @apply text-h3 font-medium;
+  }
+
+  h4 {
+    @apply text-lg font-medium;
+  }
+
+  /* Base links: no underline, inherit color by default */
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Links in main content get Brand Teal color */
+  main a:not(.btn-primary):not(.btn-secondary):not(.card):not(.chip):not([class*="text-white"]) {
+    color: var(--color-primary);
+  }
+
+  /* Inline text links (in prose/content) get underline on hover */
+  .prose a,
+  article a:not(.btn-primary):not(.btn-secondary):not(.card) {
+    @apply underline-offset-2 hover:underline;
+  }
+
+  /* Elements with .no-underline never underline */
+  .no-underline,
+  .no-underline:hover {
+    text-decoration: none !important;
+  }
+
+  /* Focus visible for keyboard navigation — 2px Brand Teal per Brand Pack */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Primary button: Brand Teal, white text, 7px radius */
+  .btn-primary {
+    @apply inline-flex items-center justify-center font-bold px-6 py-3 transition-all duration-200 ease-out min-h-[48px] no-underline tracking-tight;
+    background-color: var(--color-primary) !important;
+    color: white !important;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 4px 0 rgba(14, 92, 99, 0.2), 0 1px 2px 0 rgba(14, 92, 99, 0.1);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-primary-dark) !important;
+    box-shadow: 0 4px 8px 0 rgba(14, 92, 99, 0.25), 0 2px 4px 0 rgba(14, 92, 99, 0.15);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px 0 rgba(14, 92, 99, 0.2);
+  }
+  .btn-primary:focus-visible {
+    box-shadow: var(--focus-ring), 0 2px 4px 0 rgba(14, 92, 99, 0.2);
+  }
+  .btn-primary:disabled {
+    @apply opacity-60 cursor-not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Secondary button: outline style */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center font-semibold px-6 py-3 transition-colors min-h-[44px] no-underline;
+    background-color: var(--color-surface) !important;
+    color: var(--color-primary) !important;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-btn);
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-tint) !important;
+  }
+  .btn-secondary:focus-visible {
+    box-shadow: var(--focus-ring);
+  }
+
+  /* Outline button — legacy alias */
+  .btn-outline {
+    @apply btn-secondary;
+  }
+
+  /* Card: soft rounded corners, hairline border, teal top accent, subtle shadow */
+  .card {
+    @apply bg-white p-6 transition-shadow;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px 0 rgba(14, 92, 99, 0.06);
+    border-top: 3px solid var(--color-primary);
+  }
+  .card:hover {
+    box-shadow: 0 4px 6px -1px rgba(14, 92, 99, 0.08), 0 2px 4px -2px rgba(14, 92, 99, 0.06);
+  }
+
+  /* Trust chip: Warm Amber bg with dark text */
+  .chip {
+    @apply inline-flex items-center px-3 py-1 text-sm font-medium rounded-full;
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  .section {
+    @apply py-section-sm lg:py-section;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Form field styles — clear label above field, visible teal focus ring */
+  .field-label {
+    @apply block text-sm font-medium mb-1.5 tracking-tight;
+    color: var(--color-ink);
+  }
+
+  .field-input {
+    @apply block w-full px-3.5 py-3 transition-all duration-200 ease-out;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .field-input::placeholder {
+    color: var(--color-slate);
+    opacity: 0.7;
+  }
+  .field-input:hover:not(:focus):not(.error) {
+    border-color: var(--color-slate);
+  }
+  .field-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(14, 92, 99, 0.15);
+    outline: none;
+  }
+
+  .field-input.error {
+    @apply border-error-500;
+    border-width: 1.5px;
+  }
+  .field-input.error:focus {
+    @apply border-error-500;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+  }
+
+  .field-error {
+    @apply mt-1.5 text-sm text-error-600 flex items-start gap-1.5 font-medium;
+  }
+
+  /* Select styling */
+  select.field-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='%23475569'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.25rem;
+    padding-right: 2.75rem;
+    cursor: pointer;
+  }
+  select.field-input:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='%230E5C63'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  }
+
+  /* Textarea styling */
+  textarea.field-input {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  /* Custom checkbox styling */
+  .form-checkbox {
+    @apply w-5 h-5 rounded flex-shrink-0 cursor-pointer transition-all duration-150;
+    border: 2px solid var(--color-border);
+    background-color: var(--color-surface);
+    appearance: none;
+    position: relative;
+  }
+  .form-checkbox:hover {
+    border-color: var(--color-primary);
+  }
+  .form-checkbox:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(14, 92, 99, 0.15);
+    border-color: var(--color-primary);
+  }
+  .form-checkbox:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  .form-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  /* Fieldset styling */
+  .form-fieldset {
+    @apply space-y-5 rounded-xl pt-4 pb-5 px-5 sm:pt-5 sm:pb-6 sm:px-6;
+    background: linear-gradient(135deg, var(--color-surface) 0%, #FAFCFC 100%);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 3px 0 rgba(14, 92, 99, 0.04);
+  }
+  .form-fieldset legend {
+    @apply text-sm font-semibold tracking-tight px-1.5 -ml-0.5;
+    color: var(--color-primary-dark);
+  }
+
+  /* Prose styles for content pages */
+  .prose-content {
+    @apply max-w-content mx-auto leading-relaxed;
+    color: var(--color-ink);
+  }
+
+  .prose-content h2 {
+    @apply text-h2 mt-10 mb-4;
+    color: var(--color-primary-dark);
+  }
+
+  .prose-content h2:first-of-type {
+    @apply text-h2 mt-6 mb-4;
+  }
+
+  .prose-content h3 {
+    @apply text-h3 mt-8 mb-3;
+    color: var(--color-primary-dark);
+  }
+
+  .prose-content p {
+    @apply mb-4;
+  }
+
+  .prose-content p:first-of-type {
+    @apply mt-6;
+  }
+
+  .prose-content ul,
+  .prose-content ol {
+    @apply mb-4 pl-6;
+  }
+
+  .prose-content li {
+    @apply mb-2;
+  }
+
+  .prose-content a {
+    color: var(--color-primary);
+  }
+  .prose-content a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  .prose-content strong {
+    @apply font-semibold text-secondary-950;
+  }
+
+  .prose-content blockquote {
+    @apply border-l-4 border-primary-300 pl-4 italic text-secondary-600 my-6;
+  }
+}
+
+/* Form step animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}

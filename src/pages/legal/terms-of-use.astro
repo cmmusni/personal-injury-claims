@@ -1,0 +1,79 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildTitle, buildCanonical } from '../../utils/seo';
+import { SITE_NAME, CONTACT_EMAIL } from '../../utils/constants';
+
+const title = buildTitle('Terms of Use');
+const description = 'Terms of Use for Personal Injury Claim.';
+const canonical = buildCanonical('/legal/terms-of-use/');
+---
+
+<PageLayout {title} {description} {canonical}>
+  <section class="bg-primary-900 text-white py-10" style="background-image: linear-gradient(to right, rgba(8, 56, 60, 0.92), rgba(14, 92, 99, 0.85)), url('https://picsum.photos/seed/terms/1200/600'); background-size: cover; background-position: center;">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Legal', href: '/legal/' }, { label: 'Terms of Use' }]} light />
+      <h1 class="text-white mt-4">Terms of Use</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container max-w-3xl">
+      <div class="prose-content">
+        <p class="text-sm text-secondary-500 mb-6">Last updated: July 2026</p>
+
+        <h2>About This Website</h2>
+        <p>
+          This website is operated by Personal Injury Claim, an introducer service. We
+          are not a law firm or solicitor practice. We do not provide legal advice.
+        </p>
+
+        <h2>Use of This Website</h2>
+        <p>By using this website you agree to these terms. You must not:</p>
+        <ul>
+          <li>Use the site for any unlawful purpose</li>
+          <li>Submit false or misleading information</li>
+          <li>Attempt to disrupt or interfere with the website</li>
+          <li>Use the site in any way that could harm others</li>
+        </ul>
+
+        <h2>Information on This Website</h2>
+        <p>
+          The information on this website is provided for general guidance only. It does not
+          constitute legal advice. Laws change and circumstances vary — always seek advice from a
+          regulated solicitor for your specific situation.
+        </p>
+        <p>
+          All references to Scots law and Scottish courts are accurate to the best of our knowledge
+          at the date shown. We accept no liability for reliance on information on this website.
+        </p>
+
+        <h2>Introducing You to Solicitors</h2>
+        <p>
+          By submitting a claim check form, you are asking us to pass your details to our partner
+          firm of regulated Scottish solicitors. We make no guarantee that a solicitor will take on
+          your case. Any decision to proceed with a claim rests with the solicitor and with you.
+        </p>
+
+        <h2>Intellectual Property</h2>
+        <p>
+          All content on this website is owned by or licensed to {SITE_NAME}. You may not
+          reproduce it without permission.
+        </p>
+
+        <h2>Links</h2>
+        <p>
+          We are not responsible for the content of external websites linked from this site.
+        </p>
+
+        <h2>Governing Law</h2>
+        <p>
+          These terms are governed by Scots law. Any dispute is subject to the jurisdiction of the
+          Scottish courts.
+        </p>
+
+        <h2>Contact</h2>
+        <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

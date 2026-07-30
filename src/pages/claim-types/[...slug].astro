@@ -1,0 +1,178 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { buildTitle, buildCanonical } from '../../utils/seo';
+import { serviceSchema, breadcrumbSchema, faqSchema } from '../../utils/schema';
+import { SITE_URL, CTA_PRIMARY } from '../../utils/constants';
+
+// Import claim type hero images
+import roadTrafficImg from '../../assets/images/claim-types/road-traffic-accident.jpg';
+import accidentAtWorkImg from '../../assets/images/claim-types/accident-at-work.jpg';
+import slipsTripsImg from '../../assets/images/claim-types/slips-trips-falls.png';
+import medicalNegligenceImg from '../../assets/images/claim-types/medical-negligence.png';
+import industrialDiseaseImg from '../../assets/images/claim-types/industrial-disease.png';
+import fatalAccidentImg from '../../assets/images/claim-types/fatal-accident.jpg';
+import seriousInjuryImg from '../../assets/images/claim-types/serious-injury.jpg';
+import noWinNoFeeImg from '../../assets/images/claim-types/no-win-no-fee.jpg';
+
+// Map slugs to imported images
+const heroImages: Record<string, ImageMetadata> = {
+  'road-traffic-accident-claims': roadTrafficImg,
+  'accident-at-work-claims': accidentAtWorkImg,
+  'slips-trips-falls-claims': slipsTripsImg,
+  'medical-negligence-claims': medicalNegligenceImg,
+  'industrial-disease-claims': industrialDiseaseImg,
+  'fatal-accident-claims': fatalAccidentImg,
+  'serious-injury-claims': seriousInjuryImg,
+  'no-win-no-fee-claims-scotland': noWinNoFeeImg,
+};
+
+export async function getStaticPaths() {
+  const claims = await getCollection('claim-types');
+  return claims.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+// Get optimized hero image for this claim type
+const heroImageSrc = heroImages[entry.slug];
+const optimizedHeroImage = heroImageSrc 
+  ? await getImage({ src: heroImageSrc, format: 'webp', width: 1200 })
+  : null;
+
+const title = buildTitle(entry.data.metaTitle || entry.data.title);
+const description = entry.data.metaDescription;
+const canonical = buildCanonical(`/claim-types/${entry.slug}/`);
+
+const schemas = [
+  serviceSchema({
+    name: entry.data.title,
+    description: entry.data.metaDescription,
+    url: canonical,
+    serviceType: entry.data.title,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', url: SITE_URL + '/' },
+    { name: 'Claim Types', url: SITE_URL + '/claim-types/' },
+    { name: entry.data.title, url: canonical },
+  ]),
+];
+
+// Add FAQ schema if FAQs exist
+if (entry.data.faqs && entry.data.faqs.length > 0) {
+  schemas.push(
+    faqSchema(
+      entry.data.faqs.map((faq: { q: string; a: string }) => ({
+        question: faq.q,
+        answer: faq.a,
+      }))
+    )
+  );
+}
+
+// Get related content
+const allClaimTypes = await getCollection('claim-types');
+const allGuides = await getCollection('guides');
+
+const relatedClaimTypes = entry.data.relatedClaimTypes
+  ? allClaimTypes.filter((c) => entry.data.relatedClaimTypes?.includes(c.slug))
+  : [];
+
+const relatedGuides = entry.data.relatedGuides
+  ? allGuides.filter((g) => entry.data.relatedGuides?.includes(g.slug))
+  : [];
+---
+
+<ContentLayout
+  {title}
+  {description}
+  {canonical}
+  schema={schemas}
+  heroTitle={entry.data.h1}
+  heroSubtitle={entry.data.heroSubhead}
+  heroImage={optimizedHeroImage?.src}
+  breadcrumbs={[
+    { label: 'Claim Types', href: '/claim-types/' },
+    { label: entry.data.title },
+  ]}
+>
+  {/* Main content - includes What [claim] covers, What you could be owed, When you can claim, How it works */}
+  <Content />
+
+  {/* FAQs */}
+  {
+    entry.data.faqs && entry.data.faqs.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-secondary-200">
+        <h2 class="text-xl font-semibold mb-4">Frequently asked questions</h2>
+        <FAQAccordion
+          faqs={entry.data.faqs.map((faq: { q: string; a: string }) => ({
+            question: faq.q,
+            answer: faq.a,
+          }))}
+        />
+      </section>
+    )
+  }
+
+  {/* Related content */}
+  {
+    (relatedClaimTypes.length > 0 || relatedGuides.length > 0) && (
+      <section class="mt-10 pt-8 border-t border-secondary-200">
+        <h2 class="text-xl font-semibold mb-4">Related</h2>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {relatedClaimTypes.length > 0 && (
+            <div>
+              <h3 class="text-sm font-medium text-secondary-500 mb-2">Other claim types</h3>
+              <ul class="space-y-1">
+                {relatedClaimTypes.map((claim) => (
+                  <li>
+                    <a
+                      href={`/claim-types/${claim.slug}/`}
+                      class="text-primary-700 hover:text-primary-900 hover:underline"
+                    >
+                      {claim.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {relatedGuides.length > 0 && (
+            <div>
+              <h3 class="text-sm font-medium text-secondary-500 mb-2">Useful guides</h3>
+              <ul class="space-y-1">
+                {relatedGuides.map((guide) => (
+                  <li>
+                    <a
+                      href={`/guides/${guide.slug}/`}
+                      class="text-primary-700 hover:text-primary-900 hover:underline"
+                    >
+                      {guide.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {/* CTA */}
+  <div class="mt-10 pt-8 border-t border-secondary-200">
+    <h2 class="text-lg font-semibold mb-4">Ready to check your claim?</h2>
+    <p class="text-secondary-700 mb-4">
+      Use our free, no-obligation claim check and a specialist Scottish solicitor will review your
+      circumstances.
+    </p>
+    <a href="/start-your-claim/" class="btn-primary">{CTA_PRIMARY}</a>
+  </div>
+</ContentLayout>

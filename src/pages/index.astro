@@ -1,0 +1,297 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTABanner from '../components/CTABanner.astro';
+import ClaimTypeCard from '../components/ClaimTypeCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import { buildTitle, buildCanonical } from '../utils/seo';
+import { serviceSchema, howToSchema } from '../utils/schema';
+import { SITE_URL, CTA_PRIMARY, CTA_SECONDARY } from '../utils/constants';
+
+const claimTypes = await getCollection('claim-types');
+const sorted = claimTypes.sort((a, b) => a.data.order - b.data.order).slice(0, 8);
+
+// SEO per PDF 5.1: Title ≤60 (47 chars), Meta ≤155 (154 chars)
+const title = 'Personal Injury Claim | No Win, No Fee Scotland';
+const description =
+  "Injured in an accident in Scotland that wasn't your fault? Find out what you could be owed and get connected with specialist Scottish solicitors. Free, no obligation.";
+const canonical = buildCanonical('/');
+
+const homeFaqs = [
+  {
+    question: 'Will it cost me anything to check?',
+    answer:
+      'No — checking whether you can claim is free, and there\'s no obligation to go ahead.',
+  },
+  {
+    question: 'How long do I have to claim in Scotland?',
+    answer:
+      'Generally three years from the date of the accident, or from when you became aware of your injury, though it\'s best not to wait. Under the Prescription and Limitation (Scotland) Act 1973, different rules apply to children and those lacking capacity.',
+  },
+  {
+    question: 'What does "no win, no fee" mean in Scotland?',
+    answer:
+      'It usually means a speculative fee agreement: if your claim isn\'t successful, you generally won\'t pay the solicitor\'s fees. QOCS protection under the Civil Litigation (Expenses and Group Proceedings) (Scotland) Act 2018 also applies in most cases.',
+  },
+  {
+    question: 'What if the accident was partly my fault?',
+    answer:
+      'You may still be able to claim a reduced amount, so it\'s worth checking. This is called contributory negligence under Scots law.',
+  },
+  {
+    question: 'Do you cover the whole of Scotland?',
+    answer:
+      'Yes — wherever in Scotland your accident happened, we can connect you with specialist Scottish solicitors.',
+  },
+];
+
+const schemas = [
+  serviceSchema({
+    name: 'Personal Injury Claim',
+    description,
+    url: canonical,
+  }),
+  howToSchema({
+    name: 'How to Make a Personal Injury Claim in Scotland',
+    description: 'The steps to start a personal injury claim with our partner Scottish solicitors.',
+    steps: [
+      {
+        name: 'Complete the free claim check form',
+        text: 'Tell us about your accident, your injuries, and when it happened. The form takes about 5 minutes to complete.',
+      },
+      {
+        name: 'Specialist solicitor review',
+        text: 'A specialist Scottish solicitor from our partner firm will assess your case and advise you on whether you may have a viable claim.',
+      },
+      {
+        name: 'Your claim begins',
+        text: 'If you choose to proceed, your solicitor will handle your claim under a speculative fee agreement with no win no fee protection.',
+      },
+    ],
+  }),
+];
+---
+
+<PageLayout {title} {description} {canonical} schema={schemas}>
+  <!-- Hero per PDF 5.1 -->
+  <Hero
+    variant="home"
+    eyebrow="Scotland · Personal injury claims"
+    title="Injured in an accident that wasn't your fault?"
+    subtitle="If you've been hurt in Scotland and someone else was to blame, you could be owed compensation — for your injury, your recovery and the costs it's left you with. We'll connect you with specialist Scottish solicitors who can take your claim forward. Checking is free, with no obligation."
+    microcopy="No win, no fee.* Scots-law specialists. You stay in control."
+    ctaText={CTA_PRIMARY}
+    ctaHref="/start-your-claim/"
+    secondaryCtaText={CTA_SECONDARY}
+    secondaryCtaHref="/how-it-works/"
+    imageSrc="https://www.burnesspaull.com/media/g5mhrogr/10-things-to-know-about-personal-injury-claims-in-scotland.jpeg"
+    imageAlt="Personal injury claims in Scotland"
+  />
+
+  <!-- 2. How it works (3 steps) per PDF 5.1 -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-10">
+        <h2 class="mb-4">Making a Claim Is Simpler Than You Think</h2>
+      </div>
+      <ProcessSteps />
+      <div class="text-center mt-10">
+        <a href="/start-your-claim/" class="btn-primary">Start Your Claim</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What you could be owed per PDF 5.1 -->
+  <section class="section bg-secondary-50">
+    <div class="container">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="mb-4 text-center">What You Could Be Owed</h2>
+        <p class="text-secondary-600 text-center mb-8">
+          If your injury wasn't your fault, you could be owed more than you'd expect. A claim could cover:
+        </p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="flex items-start gap-3 bg-white rounded-xl p-4 border border-secondary-200">
+            <Icon name="lucide:check" class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">Your injury</strong>
+              <p class="text-sm text-secondary-600 mt-1">The pain and how it has affected your life (known in Scots law as solatium)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-white rounded-xl p-4 border border-secondary-200">
+            <Icon name="lucide:check" class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">Treatment and recovery</strong>
+              <p class="text-sm text-secondary-600 mt-1">Physiotherapy, counselling, care and rehabilitation</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-white rounded-xl p-4 border border-secondary-200">
+            <Icon name="lucide:check" class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">Lost earnings</strong>
+              <p class="text-sm text-secondary-600 mt-1">Past and future, if you've had time off or can't work as you did</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-white rounded-xl p-4 border border-secondary-200">
+            <Icon name="lucide:check" class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">Care and support</strong>
+              <p class="text-sm text-secondary-600 mt-1">Including help you've needed from family</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-white rounded-xl p-4 border border-secondary-200 sm:col-span-2">
+            <Icon name="lucide:check" class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">Out-of-pocket costs</strong>
+              <p class="text-sm text-secondary-600 mt-1">Travel to appointments, medical expenses, aids and adaptations</p>
+            </div>
+          </div>
+        </div>
+        <p class="text-sm text-secondary-500 text-center mt-6 italic">
+          What you could receive depends on your circumstances.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Claim types grid per PDF 5.1 -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-10">
+        <h2 class="mb-4">Whatever Happened, There's Likely a Claim for It</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          sorted.map((claim) => (
+            <ClaimTypeCard
+              title={claim.data.title}
+              description={claim.data.metaDescription}
+              href={`/claim-types/${claim.slug}/`}
+              icon={claim.data.icon}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Serious & sensitive claims per PDF 5.1 -->
+  <section class="section bg-secondary-50">
+    <div class="container">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="mb-4">Here for the Hardest Situations Too</h2>
+        <p class="text-secondary-700 mb-6">
+          Some injuries change everything, and losing someone is harder still. If you're dealing 
+          with a serious or life-changing injury, possible medical negligence, or the loss of a 
+          loved one, the specialist Scottish solicitors we work with handle these claims with the 
+          care and expertise they deserve.
+        </p>
+        <p class="text-secondary-600 mb-8">
+          There's no pressure and no obligation — just a place to start when you're ready.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="/claim-types/serious-injury-claims/" class="btn-outline">Serious Injury Claims</a>
+          <a href="/claim-types/medical-negligence-claims/" class="btn-outline">Medical Negligence</a>
+          <a href="/claim-types/fatal-accident-claims/" class="btn-outline">Fatal Accident Claims</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Why choose us per PDF 5.1 -->
+  <section class="section">
+    <div class="container">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="mb-8 text-center">Why People Across Scotland Start Their Claim With Us</h2>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="flex items-start gap-4">
+            <Icon name="lucide:scale" class="w-7 h-7 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">Specialist Scottish solicitors</strong>
+              <p class="text-sm text-secondary-600 mt-1">Regulated professionals who know Scots law, not guesswork.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <Icon name="lucide:pound-sterling" class="w-7 h-7 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">No win, no fee</strong>
+              <p class="text-sm text-secondary-600 mt-1">Pursue your claim without upfront cost or financial risk.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <Icon name="lucide:map-pin" class="w-7 h-7 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">Claims across Scotland</strong>
+              <p class="text-sm text-secondary-600 mt-1">From the Highlands to the Borders, under the right law.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <Icon name="lucide:message-circle" class="w-7 h-7 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">Simple and human</strong>
+              <p class="text-sm text-secondary-600 mt-1">Plain English, no jargon, no pressure.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 sm:col-span-2 justify-center sm:justify-start">
+            <Icon name="lucide:hand" class="w-7 h-7 flex-shrink-0" style="color: var(--color-primary);" aria-hidden="true" />
+            <div>
+              <strong class="text-secondary-900">You stay in control</strong>
+              <p class="text-sm text-secondary-600 mt-1">It's your claim; we just help you start it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Free guide (lead magnet) per PDF 5.1 -->
+  <section class="section bg-secondary-50">
+    <div class="container">
+      <div class="max-w-2xl mx-auto text-center bg-white border border-secondary-200 rounded-2xl p-8 shadow-sm">
+        <h2 class="mb-4">Free Guide: What to Do After an Accident in Scotland</h2>
+        <p class="text-secondary-700 mb-6">
+          Not ready to claim yet? Download our free, no-obligation guide on the steps to take, 
+          the evidence that helps, and how claims work in Scotland.
+        </p>
+        <a href="/guides/what-to-do-after-an-accident/" class="btn-primary">
+          Get the Free Guide
+        </a>
+        <p class="text-xs text-secondary-500 mt-4">
+          <!-- [PLACEHOLDER: PDF download version to be added] -->
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Social proof per PDF 5.1 - PLACEHOLDER -->
+  <!-- 
+  [PLACEHOLDER: Real reviews to be supplied and verified before launch. 
+  Do not publish placeholder or fabricated reviews.]
+  
+  When real reviews are available, this section should display 2-3 genuine testimonials
+  with the reviewer's first name, location (city), and type of claim.
+  -->
+
+  <!-- 9. FAQ per PDF 5.1 -->
+  <section class="section">
+    <div class="container">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="mb-8 text-center">Frequently Asked Questions</h2>
+        <FAQAccordion faqs={homeFaqs} />
+        <div class="mt-8 text-center">
+          <a href="/faqs/" class="btn-outline">View All FAQs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Final CTA band per PDF 5.1 -->
+  <CTABanner
+    title="Find out where you stand"
+    text="It takes a couple of minutes, it's free, and there's no obligation."
+    ctaText="Check if you can claim"
+    ctaHref="/start-your-claim/"
+  />
+</PageLayout>

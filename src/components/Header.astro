@@ -1,0 +1,218 @@
+---
+import { SITE_NAME, NAV_LINKS, CTA_PRIMARY } from '../utils/constants';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+
+type NavLink = {
+  label: string;
+  href: string;
+  children?: { label: string; href: string }[];
+};
+---
+
+<header class="bg-white border-b border-border sticky top-0 z-40 shadow-sm">
+  <div class="container">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+      <!-- Logo: Placeholder mark + holding name per Brand Pack -->
+      <a
+        href="/"
+        class="flex items-center gap-3 no-underline hover:opacity-90 transition-opacity"
+        aria-label={`${SITE_NAME} — Home`}
+      >
+        {/* Placeholder circular mark with "P" */}
+        <span
+          class="flex items-center justify-center w-10 h-10 rounded-full text-white font-heading font-semibold text-xl flex-shrink-0"
+          style="background-color: var(--color-primary);"
+          aria-hidden="true"
+        >
+          P
+        </span>
+        <span class="font-heading font-semibold text-lg leading-tight" style="color: var(--color-primary-dark);">
+          {SITE_NAME}
+        </span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+        {
+          NAV_LINKS.map((link: NavLink) =>
+            link.children && link.children.length > 0 ? (
+              <div class="relative group">
+                <a
+                  href={link.href}
+                  class={`px-3 py-2 rounded-md text-sm font-medium transition-colors no-underline inline-flex items-center gap-1 ${
+                    isActive(link.href)
+                      ? 'bg-primary-50 text-primary-700'
+                      : 'text-secondary-700 hover:bg-secondary-50 hover:text-secondary-900'
+                  }`}
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                >
+                  {link.label}
+                  <svg
+                    class="w-4 h-4 transition-transform group-hover:rotate-180"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </a>
+                {/* Dropdown */}
+                <div class="absolute top-full left-0 pt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
+                  <div class="bg-white border border-secondary-200 rounded-lg shadow-lg py-2 min-w-[220px]">
+                    {link.children.map((child: { label: string; href: string }) => (
+                      <a
+                        href={child.href}
+                        class={`block px-4 py-2 text-sm no-underline ${
+                          isActive(child.href)
+                            ? 'bg-primary-50 text-primary-700'
+                            : 'text-secondary-700 hover:bg-secondary-50 hover:text-secondary-900'
+                        }`}
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <a
+                href={link.href}
+                class={`px-3 py-2 rounded-md text-sm font-medium transition-colors no-underline ${
+                  isActive(link.href)
+                    ? 'bg-primary-50 text-primary-700'
+                    : 'text-secondary-700 hover:bg-secondary-50 hover:text-secondary-900'
+                }`}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            )
+          )
+        }
+      </nav>
+
+      <!-- CTA + mobile menu -->
+      <div class="flex items-center gap-3">
+        <a href="/start-your-claim/" class="btn-primary text-sm hidden lg:inline-flex whitespace-nowrap">
+          {CTA_PRIMARY}
+        </a>
+
+        <!-- Mobile menu toggle (progressive enhancement) -->
+        <details class="lg:hidden group" id="mobile-nav-details">
+          <summary
+            class="list-none cursor-pointer p-2 rounded-md text-secondary-700 hover:bg-secondary-100 min-h-[44px] min-w-[44px] flex items-center justify-center"
+            aria-label="Open navigation menu"
+          >
+            <!-- Hamburger icon (visible when closed) -->
+            <svg
+              class="w-6 h-6 group-open:hidden"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+            <!-- Close icon (visible when open) -->
+            <svg
+              class="w-6 h-6 hidden group-open:block"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </summary>
+
+          <!-- Mobile nav dropdown -->
+          <div
+            class="absolute top-full left-0 right-0 bg-white border-b border-secondary-200 shadow-lg p-4 space-y-1 max-h-[80vh] overflow-y-auto"
+          >
+            <nav aria-label="Mobile navigation">
+              {
+                NAV_LINKS.map((link: NavLink) =>
+                  link.children && link.children.length > 0 ? (
+                    <details class="group/sub">
+                      <summary
+                        class={`list-none cursor-pointer flex items-center justify-between px-4 py-3 rounded-md text-base font-medium transition-colors min-h-[44px] ${
+                          isActive(link.href)
+                            ? 'bg-primary-50 text-primary-700'
+                            : 'text-secondary-700 hover:bg-secondary-50'
+                        }`}
+                      >
+                        {link.label}
+                        <svg
+                          class="w-5 h-5 transition-transform group-open/sub:rotate-180"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </summary>
+                      <div class="pl-4 mt-1 space-y-1">
+                        <a
+                          href={link.href}
+                          class="block px-4 py-2 rounded-md text-sm text-secondary-600 hover:bg-secondary-50 no-underline"
+                        >
+                          View all {link.label.toLowerCase()}
+                        </a>
+                        {link.children.map((child: { label: string; href: string }) => (
+                          <a
+                            href={child.href}
+                            class={`block px-4 py-2 rounded-md text-sm no-underline ${
+                              isActive(child.href)
+                                ? 'bg-primary-50 text-primary-700'
+                                : 'text-secondary-700 hover:bg-secondary-50'
+                            }`}
+                          >
+                            {child.label}
+                          </a>
+                        ))}
+                      </div>
+                    </details>
+                  ) : (
+                    <a
+                      href={link.href}
+                      class={`block px-4 py-3 rounded-md text-base font-medium transition-colors no-underline min-h-[44px] ${
+                        isActive(link.href)
+                          ? 'bg-primary-50 text-primary-700'
+                          : 'text-secondary-700 hover:bg-secondary-50'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  )
+                )
+              }
+              <div class="pt-2 border-t border-secondary-100 mt-2">
+                <a href="/start-your-claim/" class="btn-primary w-full justify-center">
+                  {CTA_PRIMARY}
+                </a>
+              </div>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>

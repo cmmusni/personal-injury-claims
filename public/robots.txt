@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /start-your-claim/
+Disallow: /thank-you/
+Disallow: /api/
+
+Sitemap: https://makeainjuryclaim.co.uk/sitemap.xml

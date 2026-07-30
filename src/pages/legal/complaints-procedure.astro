@@ -1,0 +1,73 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildTitle, buildCanonical } from '../../utils/seo';
+import { CONTACT_EMAIL, SITE_NAME } from '../../utils/constants';
+
+const title = buildTitle('Complaints Procedure');
+const description = 'How to make a complaint about Personal Injury Claim or our partner solicitors.';
+const canonical = buildCanonical('/legal/complaints-procedure/');
+---
+
+<PageLayout {title} {description} {canonical}>
+  <section class="bg-primary-900 text-white py-10" style="background-image: linear-gradient(to right, rgba(8, 56, 60, 0.92), rgba(14, 92, 99, 0.85)), url('https://picsum.photos/seed/complaints/1200/600'); background-size: cover; background-position: center;">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Legal', href: '/legal/' }, { label: 'Complaints Procedure' }]} light />
+      <h1 class="text-white mt-4">Complaints Procedure</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container max-w-3xl">
+      <div class="prose-content">
+        <h2>How to Complain</h2>
+        <p>
+          We take complaints seriously. If you are unhappy with any aspect of our service, please
+          contact us in the first instance:
+        </p>
+        <p>
+          <strong>Email:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </p>
+        <p>Please include:</p>
+        <ul>
+          <li>Your full name and contact details</li>
+          <li>A description of the issue</li>
+          <li>What resolution you are seeking</li>
+        </ul>
+
+        <h2>Our Response</h2>
+        <p>
+          We will acknowledge your complaint within 5 working days and aim to provide a full
+          response within 20 working days.
+        </p>
+
+        <h2>Complaints About Our Partner Solicitors</h2>
+        <p>
+          If your complaint relates to the conduct of our partner solicitors (rather than our
+          introducer service), you should raise it directly with the solicitor firm in the first
+          instance.
+        </p>
+        <p>
+          Solicitors in Scotland are regulated by the <strong>Law Society of Scotland</strong>.
+          If you remain dissatisfied, you may be able to complain to the Scottish Legal Complaints
+          Commission (SLCC):
+        </p>
+        <p>
+          <strong>Scottish Legal Complaints Commission</strong><br />
+          The Stamp Office<br />
+          10-14 Waterloo Place<br />
+          Edinburgh EH1 3EG<br />
+          <a href="https://www.scottishlegalcomplaints.org.uk" target="_blank" rel="noopener noreferrer">
+            www.scottishlegalcomplaints.org.uk
+          </a>
+        </p>
+
+        <h2>Our Role as Introducer</h2>
+        <p>
+          As an introducer, {SITE_NAME} passes enquiries to regulated solicitors. We are not
+          responsible for the legal services provided by those solicitors once the introduction
+          has been made.
+        </p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

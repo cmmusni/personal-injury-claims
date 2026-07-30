@@ -1,0 +1,7 @@
+name = "pic-scotland"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = "./dist"
+
+[vars]
+# Non-secret variables go here
+# Secrets are in .dev.vars

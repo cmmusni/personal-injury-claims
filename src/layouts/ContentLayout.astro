@@ -1,0 +1,83 @@
+---
+import PageLayout from './PageLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { CTA_PRIMARY } from '../utils/constants';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  schema?: object | object[];
+  breadcrumbs?: { label: string; href?: string }[];
+  heroTitle?: string;
+  heroSubtitle?: string;
+  heroImage?: string; // Hero background image
+  heroCta?: boolean; // Show CTA in hero per PDF 4.5
+}
+
+const {
+  breadcrumbs,
+  heroTitle,
+  heroSubtitle,
+  heroImage,
+  heroCta = false,
+  ...layoutProps
+} = Astro.props;
+---
+
+<PageLayout {...layoutProps}>
+  <!-- Content hero per PDF 4.5 -->
+  {heroTitle && (
+    <section 
+      class="relative bg-primary-900 text-white py-12 md:py-16 min-h-[280px] md:min-h-[360px] flex items-center"
+      style={heroImage ? `background-image: linear-gradient(to right, rgba(8, 56, 60, 0.92), rgba(14, 92, 99, 0.85)), url('${heroImage}'); background-size: cover; background-position: center;` : ''}
+    >
+      <div class="container relative z-10">
+        {breadcrumbs && breadcrumbs.length > 0 && (
+          <div class="mb-4">
+            <Breadcrumbs items={breadcrumbs} light />
+          </div>
+        )}
+        <h1 class="text-white mb-3">{heroTitle}</h1>
+        {heroSubtitle && (
+          <p class="text-primary-100 text-lg max-w-2xl">{heroSubtitle}</p>
+        )}
+        {heroCta && (
+          <div class="mt-6">
+            <a href="/start-your-claim/" class="btn-primary">{CTA_PRIMARY}</a>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <div class="section">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+        <div class="lg:col-span-3">
+          <div class="prose-content">
+            <slot />
+          </div>
+        </div>
+        <aside class="lg:col-span-1">
+          <div class="sticky top-8">
+            <slot name="sidebar" />
+            <!-- Default sidebar CTA -->
+            <div class="card bg-primary-50 border-primary-200 mt-6">
+              <h3 class="text-lg font-semibold text-primary-900 mb-2">Start Your Free Claim Check</h3>
+              <p class="text-sm text-secondary-700 mb-4">
+                No obligation, no charge. Our partner solicitors will review your case.
+              </p>
+              <a href="/start-your-claim/" class="btn-primary w-full text-center text-sm">
+                Check My Claim
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</PageLayout>

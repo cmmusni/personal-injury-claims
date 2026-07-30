@@ -1,0 +1,150 @@
+---
+import { SITE_NAME, FOOTER_COLUMNS, CONTACT_EMAIL, LIMITATION_PERIOD_YEARS } from '../utils/constants';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-auto" style="background-color: var(--color-primary-dark);">
+  <!-- Main footer grid -->
+  <div class="container py-12 lg:py-16">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+      <!-- Brand column (spans 2 on desktop) -->
+      <div class="col-span-2 md:col-span-3 lg:col-span-1">
+        <a
+          href="/"
+          class="inline-flex items-center gap-3 no-underline hover:opacity-90 transition-opacity mb-4"
+        >
+          {/* Placeholder mark */}
+          <span
+            class="flex items-center justify-center w-8 h-8 rounded-full text-white font-heading font-semibold text-base flex-shrink-0"
+            style="background-color: var(--color-primary);"
+            aria-hidden="true"
+          >
+            P
+          </span>
+          <span class="text-white font-heading font-semibold text-base">{SITE_NAME}</span>
+        </a>
+        <p class="text-sm leading-relaxed mb-4 text-white/80">
+          Connecting people injured in Scotland with regulated specialist solicitors. Scotland only.
+        </p>
+        <p class="text-xs text-white/60">
+          We are an introducer, not a law firm.
+        </p>
+      </div>
+
+      <!-- Claim Types column -->
+      <div>
+        <h3 class="text-white font-semibold text-sm mb-4 uppercase tracking-wider">{FOOTER_COLUMNS.claimTypes.title}</h3>
+        <ul class="space-y-2">
+          {
+            FOOTER_COLUMNS.claimTypes.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-white/80 hover:text-white transition-colors no-underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Locations column -->
+      <div>
+        <h3 class="text-white font-semibold text-sm mb-4 uppercase tracking-wider">{FOOTER_COLUMNS.locations.title}</h3>
+        <ul class="space-y-2">
+          {
+            FOOTER_COLUMNS.locations.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-white/80 hover:text-white transition-colors no-underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Guides column -->
+      <div>
+        <h3 class="text-white font-semibold text-sm mb-4 uppercase tracking-wider">{FOOTER_COLUMNS.guides.title}</h3>
+        <ul class="space-y-2">
+          {
+            FOOTER_COLUMNS.guides.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-white/80 hover:text-white transition-colors no-underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Company column -->
+      <div>
+        <h3 class="text-white font-semibold text-sm mb-4 uppercase tracking-wider">{FOOTER_COLUMNS.company.title}</h3>
+        <ul class="space-y-2">
+          {
+            FOOTER_COLUMNS.company.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-white/80 hover:text-white transition-colors no-underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="text-xs text-white/60 mt-4">
+          <a href={`mailto:${CONTACT_EMAIL}`} class="text-white/80 hover:text-white no-underline">
+            {CONTACT_EMAIL}
+          </a>
+        </p>
+      </div>
+
+      <!-- Legal column -->
+      <div>
+        <h3 class="text-white font-semibold text-sm mb-4 uppercase tracking-wider">{FOOTER_COLUMNS.legal.title}</h3>
+        <ul class="space-y-2">
+          {
+            FOOTER_COLUMNS.legal.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-white/80 hover:text-white transition-colors no-underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal disclaimer bar -->
+  <div style="border-top: 1px solid rgba(255,255,255,0.1);">
+    <div class="container py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <p class="text-xs text-white/60">
+          &copy; {currentYear} {SITE_NAME}. All rights reserved.
+        </p>
+        <p class="text-xs text-white/60 max-w-2xl">
+          <strong class="text-white/80">Important:</strong> We are an introducer, not a law firm or solicitor. We refer enquiries to our partner firm of regulated Scottish solicitors. Personal injury claims in Scotland are subject to a {LIMITATION_PERIOD_YEARS}-year time limit under the Prescription and Limitation (Scotland) Act 1973. No outcome is guaranteed. Speculative fee agreements are subject to Law Society of Scotland regulation.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

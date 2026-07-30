@@ -1,0 +1,67 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LocationCard from '../../components/LocationCard.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { buildTitle, buildCanonical } from '../../utils/seo';
+import { CTA_PRIMARY } from '../../utils/constants';
+import heroImageSrc from '../../assets/images/locations/locations-hero.jpg';
+
+const title = buildTitle('Personal Injury Claims by Location — Scotland');
+const description =
+  'Personal injury claims handled across Scotland — Glasgow, Edinburgh, Aberdeen, Dundee, Stirling, Inverness, Perth, Paisley and beyond.';
+const canonical = buildCanonical('/locations/');
+
+const locations = await getCollection('locations');
+const sorted = locations.sort((a, b) => a.data.order - b.data.order);
+
+const heroImage = await getImage({ src: heroImageSrc, format: 'webp', width: 1200 });
+---
+
+<PageLayout {title} {description} {canonical}>
+  <section 
+    class="bg-primary-900 text-white py-16 md:py-24 bg-cover bg-center min-h-[280px] md:min-h-[360px] flex items-center"
+    style={`background-image: linear-gradient(135deg, rgba(8, 56, 60, 0.9) 0%, rgba(14, 92, 99, 0.85) 100%), url('${heroImage.src}');`}
+  >
+    <div class="container">
+      <div class="mb-4">
+        <Breadcrumbs items={[{ label: 'Locations' }]} light />
+      </div>
+      <h1 class="text-white mb-4">Personal Injury Claims Across Scotland</h1>
+      <p class="text-primary-200 text-lg max-w-2xl">
+        Our partner solicitors handle claims across Scotland — wherever your accident occurred.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          sorted.map((location) => (
+            <LocationCard
+              city={location.data.cityName}
+              description={location.data.metaDescription}
+              href={`/locations/${location.slug}/`}
+            />
+          ))
+        }
+      </div>
+      <div class="mt-10 p-6 bg-primary-50 rounded-xl border border-primary-200">
+        <h2 class="text-lg font-semibold text-primary-900 mb-2">
+          Not in a listed location?
+        </h2>
+        <p class="text-secondary-700 text-sm mb-4">
+          Our partner solicitors handle claims across the whole of Scotland, not just the cities
+          listed here. Use the free claim check form regardless of where in Scotland your accident
+          occurred.
+        </p>
+        <a href="/start-your-claim/" class="btn-primary text-sm">{CTA_PRIMARY}</a>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</PageLayout>

@@ -1,0 +1,49 @@
+---
+export interface Props {
+  city: string;
+  description: string;
+  href: string;
+}
+
+const { city, description, href } = Astro.props;
+---
+
+<a
+  href={href}
+  class="card flex flex-col gap-3 group transition-all no-underline hover:shadow-card-hover"
+>
+  <div class="flex items-center gap-3">
+    <div
+      class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors"
+      style="background-color: var(--color-tint); color: var(--color-primary);"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+        />
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+        />
+      </svg>
+    </div>
+    <h3 class="text-base font-semibold transition-colors" style="color: var(--color-primary-dark);">
+      {city}
+    </h3>
+  </div>
+  <p class="text-sm leading-relaxed" style="color: var(--color-slate);">{description}</p>
+  <span class="text-sm font-medium mt-auto" style="color: var(--color-primary);">
+    View &rarr;
+  </span>
+</a>
